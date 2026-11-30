@@ -1,5 +1,4 @@
 const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_KEY = "sb_publishable_yykCoKqJMjryXU8df45Oag_Ojfr14cQ";
 let produtosAdmin = [];
 
 function ehLocalhost() {
@@ -10,11 +9,11 @@ window.onload = carregarListaAdmin;
 
 function resolverFotoUrl(urlOriginal) {
     if (!urlOriginal) return "";
+    const nomeArquivo = urlOriginal.split("/").pop();
     if (ehLocalhost()) {
-        const nomeArquivo = urlOriginal.split("/").pop();
         return `/api/foto/${nomeArquivo}`;
     }
-    return urlOriginal;
+    return `/api/supabase?acao=foto&nome=${encodeURIComponent(nomeArquivo)}`;
 }
 
 function recortarImagem3x4(arquivo) {
@@ -80,20 +79,12 @@ async function enviarEmLote() {
             const blob = await recortarImagem3x4(arq);
             const nomeArquivo = `jaleco_${Date.now()}_${i}.jpg`;
 
-            let upResp;
-            if (ehLocalhost()) {
-                upResp = await fetch(`/api/upload/${nomeArquivo}`, {
-                    method: "POST",
-                    headers: { "Content-Type": "image/jpeg" },
-                    body: blob
-                });
-            } else {
-                upResp = await fetch(`${SUPABASE_URL}/storage/v1/object/jalecos/${nomeArquivo}`, {
-                    method: "POST",
-                    headers: { "apikey": SUPABASE_KEY, "Content-Type": "image/jpeg" },
-                    body: blob
-                });
-            }
+            const urlUp = ehLocalhost() ? `/api/upload/${nomeArquivo}` : `/api/supabase?acao=upload&nome=${encodeURIComponent(nomeArquivo)}`;
+            const upResp = await fetch(urlUp, {
+                method: "POST",
+                headers: { "Content-Type": "image/jpeg" },
+                body: blob
+            });
 
             if (!upResp.ok) throw new Error(await upResp.text());
 
@@ -106,24 +97,12 @@ async function enviarEmLote() {
                 foto: `${SUPABASE_URL}/storage/v1/object/public/jalecos/${nomeArquivo}`
             };
 
-            let dbResp;
-            if (ehLocalhost()) {
-                dbResp = await fetch("/api/produtos", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(dados)
-                });
-            } else {
-                dbResp = await fetch(`${SUPABASE_URL}/rest/v1/produtos`, {
-                    method: "POST",
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify(dados)
-                });
-            }
+            const urlDb = ehLocalhost() ? "/api/produtos" : "/api/supabase?acao=produtos";
+            const dbResp = await fetch(urlDb, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
 
             if (!dbResp.ok) throw new Error(await dbResp.text());
         } catch (erro) {
@@ -141,14 +120,8 @@ async function enviarEmLote() {
 async function carregarListaAdmin() {
     const lista = document.getElementById("listaAdmin");
     try {
-        let resp;
-        if (ehLocalhost()) {
-            resp = await fetch("/api/produtos");
-        } else {
-            resp = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=*&order=id.desc`, {
-                headers: { "apikey": SUPABASE_KEY }
-            });
-        }
+        const endpoint = ehLocalhost() ? "/api/produtos" : "/api/supabase?acao=produtos";
+        const resp = await fetch(endpoint);
         produtosAdmin = await resp.json();
         lista.innerHTML = "";
 
@@ -181,10 +154,7 @@ async function carregarListaAdmin() {
 
 async function editarItem(id) {
     const item = produtosAdmin.find(p => String(p.id) === String(id));
-    if (!item) {
-        alert("Produto não encontrado na lista.");
-        return;
-    }
+    if (!item) return;
 
     const novoNome = prompt("Nome do modelo:", item.nome);
     if (novoNome === null) return;
@@ -207,55 +177,27 @@ async function editarItem(id) {
         tamanhos: listaTamanhos
     });
 
-    try {
-        let resp;
-        if (ehLocalhost()) {
-            resp = await fetch(`/api/produtos/${id}`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: payload
-            });
-        } else {
-            resp = await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${id}`, {
-                method: "PATCH",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
-                body: payload
-            });
-        }
+    const urlEdit = ehLocalhost() ? `/api/produtos/${id}` : `/api/supabase?acao=editar&id=${id}`;
+    const resp = await fetch(urlEdit, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: payload
+    });
 
-        if (!resp.ok) {
-            alert("Erro ao editar no banco: " + await resp.text());
-            return;
-        }
-        await carregarListaAdmin();
-    } catch (erro) {
-        alert("Erro ao atualizar: " + erro.message);
+    if (!resp.ok) {
+        alert("Erro ao editar: " + await resp.text());
+        return;
     }
+    await carregarListaAdmin();
 }
 
 async function excluirItem(id) {
     if (!confirm("Excluir este jaleco?")) return;
-    try {
-        let resp;
-        if (ehLocalhost()) {
-            resp = await fetch(`/api/produtos/${id}`, { method: "DELETE" });
-        } else {
-            resp = await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${id}`, {
-                method: "DELETE",
-                headers: { "apikey": SUPABASE_KEY }
-            });
-        }
-
-        if (!resp.ok) {
-            alert("Erro ao excluir no banco: " + await resp.text());
-            return;
-        }
-        await carregarListaAdmin();
-    } catch (erro) {
-        alert("Erro ao excluir: " + erro.message);
+    const urlDel = ehLocalhost() ? `/api/produtos/${id}` : `/api/supabase?acao=excluir&id=${id}`;
+    const resp = await fetch(urlDel, { method: "DELETE" });
+    if (!resp.ok) {
+        alert("Erro ao excluir: " + await resp.text());
+        return;
     }
+    await carregarListaAdmin();
 }
