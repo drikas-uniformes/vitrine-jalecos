@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/supabase/:path*",
-      "destination": "https://supabase.co*"
+      "destination": "/api/supabase?path=:path*"
     }
   ]
 }
