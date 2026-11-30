@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Lojista | Drika's Uniformes</title>
+    <link rel="stylesheet" href="estilo.css?v=3">
+    <style>
+        .painel-box { background: white; padding: 20px; border-radius: 14px; border: 1px solid #dbeafe; max-width: 560px; margin: 0 auto 22px; box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08); }
+        .painel-box h2 { color: #0b3b6e; margin-bottom: 12px; font-size: 1.12rem; }
+        .campo { margin-bottom: 12px; }
+        .campo label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: #0f2942; }
+        .campo input, .campo select { width: 100%; padding: 10px; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 0.95rem; background: white; }
+        .btn-salvar { width: 100%; background: linear-gradient(135deg, #0b3b6e, #1565c0); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+        .btn-salvar:disabled { opacity: 0.6; }
+        .item-admin { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+        .item-admin img { width: 48px; height: 64px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+        .acoes-item { display: flex; gap: 6px; flex-shrink: 0; }
+        .btn-editar { background: #0284c7; color: white; border: none; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 700; }
+        .btn-excluir { background: #dc2626; color: white; border: none; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 700; }
+        .progresso { margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: #1565c0; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="topo">
+        <div class="marca">
+            <div class="logo-du">DU</div>
+            <div>
+                <h1>Área do Lojista</h1>
+                <p>Drika's Uniformes</p>
+            </div>
+        </div>
+        <button class="btn-lojista" onclick="window.location.href='index.html'">Voltar para Loja</button>
+    </div>
+</header>
+
+<main class="container">
+    <div class="painel-box">
+        <h2>Enviar Fotos em Lote (Selecione até 17 fotos juntas)</h2>
+        <p style="font-size:0.82rem; color:#475569; margin-bottom:12px;">
+            O sistema recorta todas automaticamente em <strong>3:4</strong>. Depois é só clicar em <strong>Editar</strong> abaixo para ajustar o nome, categoria ou preço de cada peça!
+        </p>
+        <div class="campo">
+            <label>Selecione as fotos dos jalecos (Ctrl + A na pasta)</label>
+            <input type="file" id="fotosLote" accept="image/*" multiple>
+        </div>
+        <div class="campo">
+            <label>Categoria Padrão Inicial</label>
+            <select id="categoriaPadrao">
+                <option value="Femininos">Femininos</option>
+                <option value="Hospitalar">Hospitalar</option>
+                <option value="Aventais">Aventais</option>
+                <option value="Uniformes">Uniformes</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label>Preço Padrão Inicial (R$)</label>
+            <input type="number" step="0.01" id="precoPadrao" value="149.90">
+        </div>
+        <div class="campo">
+            <label>Tamanhos Padrão</label>
+            <input type="text" id="tamanhosPadrao" value="PP, P, M, G, GG">
+        </div>
+        <button type="button" id="btnLote" class="btn-salvar" onclick="enviarEmLote()">Enviar Todas as Fotos Selecionadas</button>
+        <div id="statusLote" class="progresso"></div>
+    </div>
+
+    <div class="painel-box">
+        <h2>Jalecos Cadastrados (Editar Preço / Nome / Categoria)</h2>
+        <div id="listaAdmin">Carregando...</div>
+    </div>
+</main>
+
+<script src="admin.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Drika's Uniformes | Catálogo Oficial</title>
+    <link rel="stylesheet" href="estilo.css?v=7">
+</head>
+<body>
+
+<div class="faixa-topo">
+    Atendimento &amp; Pedidos pelo WhatsApp: <strong>(47) 99938-4009</strong> • Envio para todo o Brasil
+</div>
+
+<header>
+    <div class="topo">
+        <div class="marca">
+            <div class="logo-du">DU</div>
+            <div>
+                <h1>Drika's Uniformes</h1>
+                <p>Jalecos &amp; Uniformes Profissionais</p>
+            </div>
+        </div>
+        <div class="acoes-topo">
+            <a id="btnZapTopo" href="#" target="_blank" class="btn-zap-topo">
+                WhatsApp
+            </a>
+            <button class="btn-lojista" onclick="abrirPainel()">Área do Lojista</button>
+        </div>
+    </div>
+</header>
+
+<section class="painel-busca">
+    <div class="busca-centro">
+        <div class="campo-busca">
+            <span class="icone-lupa">&#128269;</span>
+            <input type="text" id="busca" placeholder="Buscar modelo, cor, tamanho ou tecido..." onkeyup="filtrar()">
+        </div>
+        <div class="categorias">
+            <button class="cat active" onclick="filtrarCategoria(this, '')">Todos os Modelos</button>
+            <button class="cat" onclick="filtrarCategoria(this, 'feminino')">Femininos</button>
+            <button class="cat" onclick="filtrarCategoria(this, 'hospitalar')">Hospitalar</button>
+            <button class="cat" onclick="filtrarCategoria(this, 'avental')">Aventais</button>
+            <button class="cat" onclick="filtrarCategoria(this, 'uniforme')">Uniformes</button>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <div class="cabecalho-vitrine">
+        <h2>Catálogo Disponível</h2>
+        <span id="contador">0 itens</span>
+    </div>
+
+    <div id="vitrine" class="grade">
+        <!-- Os jalecos carregam aqui -->
+    </div>
+</main>
+
+<!-- Zoom 3D em Tela Cheia -->
+<div id="lightboxZoom" class="lightbox" onclick="fecharZoom(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+        <img id="zoomImg" src="" alt="Jaleco Ampliado">
+        <div class="lightbox-rodape">
+            <strong id="zoomTitulo" style="font-size:1.05rem; color:#0f2942;"></strong>
+            <span id="zoomPreco" style="font-size:1.2rem; font-weight:900; color:#1565c0;"></span>
+            <a id="zoomZap" href="#" target="_blank" class="btn-whats">Pedir este Modelo no WhatsApp</a>
+            <button class="btn-fechar-zoom" onclick="fecharZoom()">Fechar Visualização</button>
+        </div>
+    </div>
+</div>
+
+<a id="btnZapFlutuante" href="#" target="_blank" class="whats-flutuante" title="Falar no WhatsApp">
+    Pedir no WhatsApp
+</a>
+
+<footer>
+    <div class="footer-centro">
+        <strong>Drika's Uniformes</strong>
+        <p class="sub-footer">Qualidade, conforto e elegância para o seu dia a dia</p>
+        <div class="contatos-footer">
+            <a id="btnZapRodape" href="#" target="_blank">WhatsApp Pedidos: (47) 99938-4009</a>
+            <span>•</span>
+            <span>Contato Secundário: (47) 98740-375</span>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js?v=7"></script>
+</body>
+</html>

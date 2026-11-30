@@ -1,0 +1,371 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #e0f2fe 0%, #f0f5fb 45%, #e2e8f0 100%);
+    color: #0f2942;
+    padding-bottom: 70px;
+}
+
+.faixa-topo {
+    background: #082749;
+    color: #bae6fd;
+    text-align: center;
+    font-size: 0.76rem;
+    padding: 6px 12px;
+    letter-spacing: 0.2px;
+}
+
+.faixa-topo strong { color: #ffffff; }
+
+header {
+    background: linear-gradient(135deg, #0b3b6e 0%, #1565c0 100%);
+    color: white;
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 6px 20px rgba(11, 59, 110, 0.3);
+    border-bottom: 3px solid #38bdf8;
+}
+
+.topo {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.marca { display: flex; align-items: center; gap: 12px; }
+
+.logo-du {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45);
+    flex-shrink: 0;
+}
+
+.topo h1 { font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
+.topo p { font-size: 0.78rem; color: #bae6fd; margin-top: 2px; }
+
+.acoes-topo { display: flex; align-items: center; gap: 8px; }
+
+.btn-zap-topo {
+    background: linear-gradient(135deg, #25d366, #16a34a);
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(37, 211, 102, 0.35);
+    white-space: nowrap;
+}
+
+.btn-lojista {
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.painel-busca {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #dbeafe;
+    padding: 14px 18px;
+}
+
+.busca-centro { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.campo-busca { position: relative; }
+.icone-lupa { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 0.95rem; color: #64748b; }
+
+#busca {
+    width: 100%;
+    padding: 11px 15px 11px 40px;
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: #0f2942;
+    outline: none;
+}
+
+.categorias { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.categorias::-webkit-scrollbar { display: none; }
+
+.cat {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cat.active { background: #1565c0; color: white; border-color: #1565c0; box-shadow: 0 3px 8px rgba(21, 101, 192, 0.3); }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 20px 16px; min-height: 55vh; }
+.cabecalho-vitrine { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cabecalho-vitrine h2 { font-size: 1.05rem; color: #0b3b6e; font-weight: 800; }
+#contador { font-size: 0.8rem; color: #0284c7; font-weight: 700; background: #e0f2fe; padding: 4px 10px; border-radius: 12px; }
+/* Grade com perspectiva 3D */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    perspective: 1200px;
+}
+
+@media (min-width: 768px) {
+    .grade { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+}
+
+/* Cartão 3D Interativo */
+.card {
+    background: linear-gradient(165deg, #ffffff 0%, #f1f7fe 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 10px 25px rgba(11, 59, 110, 0.14),
+        0 2px 6px rgba(11, 59, 110, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+    position: relative;
+}
+
+.card:hover {
+    box-shadow:
+        0 18px 35px rgba(11, 59, 110, 0.22),
+        0 5px 12px rgba(2, 132, 199, 0.15);
+}
+
+/* Moldura da Foto Viva em 3D */
+.foto-moldura {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+    cursor: pointer;
+}
+
+.foto-moldura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Realce de cores vivas, brilho e nitidez */
+    filter: contrast(1.08) saturate(1.18) brightness(1.03);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .foto-moldura img {
+    transform: scale(1.06);
+}
+
+/* Selo 3D flutuante da Categoria */
+.selo-3d {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(11, 59, 110, 0.82);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    z-index: 4;
+}
+
+/* Ícone discreto de Zoom 3D */
+.zoom-3d {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #0b3b6e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    z-index: 4;
+}
+
+/* Reflexo Espelhado Dinâmico (Brilho que desliza) */
+.brilho-espelho {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at var(--mx, 30%) var(--my, 20%),
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.1) 35%,
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: soft-light;
+}
+
+/* Reflexo Espelhado Invertido na Base */
+.foto-espelho-base {
+    height: 16px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    opacity: 0.42;
+    transform: scaleY(-1);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.foto-espelho-base img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: bottom;
+    filter: blur(1px) saturate(1.2);
+}
+
+.card-info { padding: 10px 12px 13px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+.card-titulo { font-weight: 800; font-size: 0.96rem; color: #0f2942; margin-bottom: 4px; }
+.card-tam { font-size: 0.76rem; color: #0284c7; font-weight: 700; margin-bottom: 8px; }
+.card-preco { font-size: 1.2rem; font-weight: 900; color: #1565c0; margin-bottom: 10px; }
+
+.btn-whats {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+/* Modal Lightbox 3D para ampliar foto */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 25, 48, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.lightbox.ativo { display: flex; }
+
+.lightbox-box {
+    background: white;
+    border-radius: 18px;
+    max-width: 400px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    animation: surgir3D 0.25s ease-out;
+}
+
+@keyframes surgir3D {
+    from { transform: scale(0.88) rotateX(8deg); opacity: 0; }
+    to { transform: scale(1) rotateX(0deg); opacity: 1; }
+}
+
+.lightbox-box img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.06) saturate(1.15);
+}
+
+.lightbox-rodape {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-fechar-zoom {
+    background: #e2e8f0;
+    color: #0f2942;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vazio-box { grid-column: 1 / -1; background: white; border: 2px dashed #93c5fd; border-radius: 16px; padding: 35px 20px; text-align: center; }
+.vazio-box h3 { color: #0b3b6e; margin-bottom: 8px; font-size: 1.1rem; }
+.vazio-box p { color: #475569; font-size: 0.9rem; margin-bottom: 16px; }
+.btn-cadastrar-agora { background: #1565c0; color: white; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+
+.whats-flutuante {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: linear-gradient(135deg, #25d366, #16a34a);
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.45);
+    z-index: 90;
+}
+
+footer {
+    background: linear-gradient(135deg, #0b3b6e 0%, #1565c0 100%);
+    color: #e0f2fe;
+    text-align: center;
+    padding: 28px 16px;
+    margin-top: 30px;
+    border-top: 3px solid #38bdf8;
+}
+
+.footer-centro { max-width: 1080px; margin: 0 auto; }
+footer strong { color: white; font-size: 1.1rem; }
+.sub-footer { font-size: 0.82rem; color: #bae6fd; margin: 4px 0 12px; }
+.contatos-footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; font-size: 0.85rem; }
+.contatos-footer a { color: #86efac; font-weight: 700; text-decoration: none; }
