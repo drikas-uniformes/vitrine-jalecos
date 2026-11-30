@@ -1,5 +1,3 @@
-const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_KEY = "sb_publishable_yykCoKqJMjryXU8df45Oag_Ojfr14cQ";
 const WHATSAPP = "5547999384009";
 const SENHA = "drika2026";
 
@@ -35,11 +33,11 @@ function configurarBotoesGeraisWhatsApp() {
 
 function resolverFotoUrl(urlOriginal) {
     if (!urlOriginal) return "";
+    const nomeArquivo = urlOriginal.split("/").pop();
     if (ehLocalhost()) {
-        const nomeArquivo = urlOriginal.split("/").pop();
         return `/api/foto/${nomeArquivo}`;
     }
-    return urlOriginal;
+    return `/api/supabase?acao=foto&nome=${encodeURIComponent(nomeArquivo)}`;
 }
 
 async function carregarVitrine() {
@@ -47,14 +45,8 @@ async function carregarVitrine() {
     vitrine.innerHTML = "<p style='color:#1565c0; font-weight:bold;'>Carregando catálogo...</p>";
 
     try {
-        let resp;
-        if (ehLocalhost()) {
-            resp = await fetch("/api/produtos");
-        } else {
-            resp = await fetch(`${SUPABASE_URL}/rest/v1/produtos?select=*&order=id.desc`, {
-                headers: { "apikey": SUPABASE_KEY }
-            });
-        }
+        const endpoint = ehLocalhost() ? "/api/produtos" : "/api/supabase?acao=produtos";
+        const resp = await fetch(endpoint);
 
         if (!resp.ok) {
             const detalhe = await resp.text();
@@ -144,7 +136,7 @@ function ativarEfeito3D(card) {
     card.addEventListener("mousemove", e => aplicarInclinacao(e.clientX, e.clientY));
     card.addEventListener("mouseleave", resetar);
     card.addEventListener("touchmove", e => {
-        if (e.touches.length > 0) aplicarInclinacao(e.touches[0].clientX, e.touches[0].clientY);
+        if (e.touches.length > 0) aplicarInclinacao(e.touches.clientX, e.touches.clientY);
     }, { passive: true });
     card.addEventListener("touchend", resetar);
 }
